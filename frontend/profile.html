@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Profile</title>
+
+<link rel="stylesheet"
+href="dashboard.css">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="sidebar">
+
+<div style="text-align:center">
+
+<h2 style="color:#60a5fa">
+InternTrack
+</h2>
+
+<p style="font-size:12px;color:#94a3b8">
+Internship Management Platform
+</p>
+
+</div>
+
+<a href="dashboard.html">
+Dashboard
+</a>
+
+<a href="add-internship.html">
+Internships
+</a>
+
+<a href="add-hackathon.html">
+Hackathons
+</a>
+
+<a href="my-records.html">
+My Records
+</a>
+
+<a href="profile.html">
+Profile
+</a>
+
+<a onclick="logout()" href="#">
+Logout
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>
+My Profile
+</h1>
+
+</div>
+
+<div class="card">
+
+<h2 id="profileName">
+Student
+</h2>
+
+<p id="profileEmail">
+student@email.com
+</p>
+
+<br>
+
+<input
+id="github"
+placeholder="GitHub URL">
+
+<input
+id="linkedin"
+placeholder="LinkedIn URL">
+
+<input
+id="resume"
+placeholder="Resume URL">
+
+<input
+id="skills"
+placeholder="Skills">
+
+<button>
+Save Profile
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>
+Profile Completion
+</h2>
+
+<br>
+
+<div
+style="
+height:20px;
+background:#e5e7eb;
+border-radius:20px;">
+
+<div
+style="
+width:80%;
+height:20px;
+background:#2563eb;
+border-radius:20px;">
+
+</div>
+
+</div>
+
+<br>
+
+<p>
+80% Complete
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById(
+"profileName"
+).innerText =
+localStorage.getItem(
+"userName"
+);
+
+</script>
+<footer
+style="
+text-align:center;
+padding:20px;
+color:#666;
+margin-top:40px;">
+
+InternTrack © 2026
+
+<br>
+
+Developed by Nikhil Sharma
+
+</footer>
+
+</body>
+
+</html>

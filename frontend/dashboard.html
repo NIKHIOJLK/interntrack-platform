@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="sidebar">
+
+<div style="text-align:center">
+
+<h2 style="color:#60a5fa">
+InternTrack
+</h2>
+
+<p style="font-size:12px;color:#94a3b8">
+Internship Management Platform
+</p>
+
+</div>
+
+<a href="dashboard.html">
+Dashboard
+</a>
+
+<a href="add-internship.html">
+Internships
+</a>
+
+<a href="add-hackathon.html">
+Hackathons
+</a>
+
+<a href="my-records.html">
+My Records
+</a>
+
+<a href="profile.html">
+Profile
+</a>
+
+<a onclick="logout()"
+href="#">
+Logout
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h1 id="welcomeText">
+Welcome Back 👋
+</h1>
+
+<p>
+Track internships and hackathons
+in one place.
+</p>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>Total Internships</h3>
+<p id="internshipCount">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Total Hackathons</h3>
+<p id="hackathonCount">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Achievements</h3>
+<p>12</p>
+</div>
+
+</div>
+
+<div class="recent">
+
+<h2>Recent Activity</h2>
+
+<p>
+Your internship and hackathon
+records will appear here.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById(
+"welcomeText"
+).innerHTML =
+"Welcome Back, " +
+localStorage.getItem("userName")
++ " 👋";
+
+</script>
+
+</body>
+</html>
