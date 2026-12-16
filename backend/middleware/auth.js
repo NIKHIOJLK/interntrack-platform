@@ -1,7 +1,9 @@
 const jwt = require("jsonwebtoken");
 
 module.exports = (req, res, next) => {
-  const token = req.header("Authorization");
+  // Accept both "Bearer <token>" and a bare token (what the frontend sends).
+  const header = req.header("Authorization") || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : header;
 
   if (!token) {
     return res.status(401).json({

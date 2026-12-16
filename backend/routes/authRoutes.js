@@ -6,6 +6,17 @@ const User = require("../models/User");
 
 const router = express.Router();
 
+// Roles a visitor may pick when signing up. "admin" is never self-assigned.
+const SELF_SERVICE_ROLES = ["student", "company"];
+
+// What the API returns about a user: never the password hash.
+const publicUser = (user) => ({
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role
+});
+
 
 // REGISTER
 
@@ -19,6 +30,12 @@ router.post("/register", async (req, res) => {
       password,
       role
     } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "Name, email and password are required"
+      });
+    }
 
     const userExists = await User.findOne({
       email
@@ -39,12 +56,12 @@ router.post("/register", async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role
+      role: SELF_SERVICE_ROLES.includes(role) ? role : "student"
     });
 
     res.status(201).json({
       message: "Registration Successful",
-      user
+      user: publicUser(user)
     });
 
   } catch (error) {
@@ -105,7 +122,7 @@ router.post("/login", async (req, res) => {
 
     res.json({
       token,
-      user
+      user: publicUser(user)
     });
 
   } catch (error) {
